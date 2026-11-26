@@ -37,3 +37,34 @@ test.describe('Parte 2 - Base comum', async () => {
         await expect(base.liveActivity.janelaLiveActivity).toBeHidden();
     });
 });
+
+test.describe('Parte 3 - HomePage', () => {
+    test('estrutura da Home', async ({ homePage }) => {
+        await homePage.abrir();
+
+        await expect(homePage.banner).toBeVisible();
+        await expect(homePage.filtros.campoBusca).toBeVisible();
+        await expect(homePage.filtros.checkboxCategoria('Hand Tools')).toBeVisible();
+        await expect(homePage.grade.cards.first()).toBeVisible();
+        await expect(homePage.grade.card('Combination Pliers').preco).toBeVisible();
+        await expect(homePage.paginacao.botaoPagina(2)).toBeVisible();
+    });
+
+    test('busca pela Home', async ({ homePage }) => {
+        await homePage.abrir();
+        await homePage.buscarProduto('hammer');
+
+        // A lista avisa no data-test que a busca terminou.
+        await expect(homePage.grade.estado('search_completed')).toBeVisible();
+        await expect(homePage.termoBuscado).toHaveText('hammer');
+        await expect(homePage.contagemResultados).toContainText('hammer');
+    });
+
+    test('marcar produtos para comparar', async ({ homePage }) => {
+        await homePage.abrir();
+        await homePage.alternarComparacao('Combination Pliers');
+        await homePage.alternarComparacao('Pliers');
+
+        await expect(homePage.barraComparacao.contador).toContainText('2 product(s)');
+    });
+});

@@ -19,11 +19,11 @@ export class BasePage {
         this.toast = new ToastComponent(page);
     }
 
-    get url() {
+    get caminho() {
         return '/';
     }
 
     async abrir() {
-        await this.page.goto(this.url);
+        await this.page.goto(this.caminho);
     }
 }

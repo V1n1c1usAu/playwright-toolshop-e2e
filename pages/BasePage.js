@@ -1,7 +1,7 @@
 import { ChatWidgetComponent } from './components/ChatWidgetComponent.js';
 import { FooterComponent } from './components/FooterComponent.js';
 import { HeaderComponent } from './components/HeaderComponent.js';
-import { LiveActivityComponent } from './components/LiveActicityComponent.js';
+import { LiveActivityComponent } from './components/LiveActivityComponent.js';
 import { NotificationBarComponent } from './components/NotificationBarComponent.js';
 import { ToastComponent } from './components/ToastComponent.js';
 

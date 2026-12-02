@@ -9,7 +9,7 @@ test.describe('Parte 1 - Fundação', () => {
 });
 
 
-test.describe('Parte 2 - Base comum', async () => {
+test.describe('Parte 2 - Base comum',  () => {
     test('BasePage componentes globais', async ({ page }) => {
         const base = new BasePage(page);
         await base.abrir();

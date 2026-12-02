@@ -30,7 +30,7 @@ export class ChatWidgetComponent {
      * Por isso, usamos .last() para pegar o último botão da conversa.
      * @param {string} nomeBotao - Nome do botão a ser clicado
      */
-    async acao(nomeBotao) {
+    acao(nomeBotao) {
         return this.janelaChat.getByRole('button', { name: nomeBotao, exact: true }).last();
     }
 
@@ -57,6 +57,6 @@ export class ChatWidgetComponent {
      */
     textoNaConversa(texto) {
         return this.janelaChat.getByText(texto).last();
-    }     
+    }
 
 } 

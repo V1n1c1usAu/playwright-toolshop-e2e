@@ -1,4 +1,4 @@
-import {LanguageSelectorComponent} from "./LanguageSelectorComponent";
+import {LanguageSelectorComponent} from "./LanguageSelectorComponent.js";
 
 export class HeaderComponent {
     /**
